@@ -19,3 +19,45 @@ app.get("/", (req, res) => {
     message: " Server running fine!",
   });
 });
+app.post("/auth/signup", async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({
+      error: "Please Enter the credentials!",
+    });
+  }
+  try {
+    const { data, error } = await superbase.auth.signUp({
+      email: email,
+      password: password,
+    });
+    if (error) {
+      return res.status(400).json(error);
+    }
+    return res.status(201).json(data);
+  } catch (error) {
+    return res.status(500).json(error);
+  }
+});
+
+app.post("/auth/login", async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({
+      error: "Please Enter the credentials!",
+    });
+  }
+  try {
+    const { data, error } = await superbase.auth.signInWithPassword({
+      email: email,
+      password: password,
+    });
+    if (error) {
+      return res.status(401).json(error);
+    }
+
+    return res.status(200).json(data);
+  } catch (error) {
+    return res.status(500).json(error);
+  }
+});
