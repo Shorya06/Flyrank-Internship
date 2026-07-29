@@ -61,3 +61,7 @@ app.post("/auth/login", async (req, res) => {
     return res.status(500).json(error);
   }
 });
+app.listen(port, () => {
+  console.log(`Server running at ${port}`);
+  console.log(`superbase connected`);
+});
